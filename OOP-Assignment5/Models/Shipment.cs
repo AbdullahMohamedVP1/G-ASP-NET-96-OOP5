@@ -4,7 +4,7 @@ using System.Text;
 
 namespace OOP_Assignment5
 {
-    public abstract class Shipment
+    public abstract partial class Shipment
     {
         private static int totalShipmentsCreated;
 
@@ -131,6 +131,6 @@ namespace OOP_Assignment5
                 Destination.BuildingNumber);
             return copy;
         }
-
+        partial void OnTrackingStatusChanged(string newStatus);
     }
 }

@@ -36,6 +36,25 @@
             // When we want to change the copied object without affecting the original
 
             #endregion
+
+            #region Static Members
+
+            // a) What is a static field, and how is it different from an instance field?
+            // A static field belongs to the class while an instance field belongs to each object
+
+            // b) What is a static method? Can a static method directly access instance members?
+            // A static method belongs to the class and cannot directly access instance members
+
+            // c) What is a static constructor, and when is it executed?
+            // It is used to initialize static members and runs once before the class is used for the first time
+
+            // d) What is a static class? Can you create an object from a static class?
+            // A static class contains only static members and you cannot create an object from it
+
+            #endregion
+
+
+
         }
     }
 }

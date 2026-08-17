@@ -6,6 +6,20 @@ namespace OOP_Assignment5
 {
     public abstract class Shipment
     {
+        private static int totalShipmentsCreated;
+
+        static Shipment()
+        {
+            totalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return totalShipmentsCreated;
+        }
+
+
         private string trackingCode;
         private string description;
         private decimal weight;
@@ -65,6 +79,7 @@ namespace OOP_Assignment5
             deliveryFee = 50;
 
             Destination = new DeliveryAddress("Cairo", "Unknown", 0);
+            totalShipmentsCreated++;
         }
 
         public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
@@ -74,6 +89,7 @@ namespace OOP_Assignment5
             this.weight = weight;
             this.deliveryFee = deliveryFee;
             Destination = destination;
+            totalShipmentsCreated++;
         }
 
         public void UpdateDeliveryFee(decimal newFee)

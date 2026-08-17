@@ -4,86 +4,120 @@
     {
         static void Main(string[] args)
         {
-            //Theoretical 
-            #region object Copying
+            DeliveryUtilities.PrintSystemTitle("Smart_delivery_management_System");
+            Console.WriteLine();
+            Shipment.GetTotalShipmentsCreated();
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Creating Shipments..");
+            Console.WriteLine();
 
-            // a) What happens when you assign one object variable to another object variable?
-            // Both variables will refer to the same object
+            DeliveryAddress addr1 = new DeliveryAddress("Cairo", "Tahrir St", 10);
+            StandardShipment shipment1 = new StandardShipment("SH001", "Books", 3, 60, addr1);
+            Console.WriteLine("Standard Shipment Created");
 
-            // b) Does assigning one object to another create a new object? Explain
-            // No it does not create a new object it only copies the reference
+            DeliveryAddress addr2 = new DeliveryAddress("Cairo", "Nile St", 5);
+            ExpressShipment shipment2 = new ExpressShipment("SH002", "Documents", 2, 55, addr2, 15);
+            Console.WriteLine("Express Shipment Created");
 
-            // c) What is the difference between copying an object and copying its reference?
-            // Copying the object creates a new object while copying the reference makes both variables point to the same object
+            DeliveryAddress addr3 = new DeliveryAddress("Cairo", "corniche", 20);
+            InternationalShipment shipment3 = new InternationalShipment("SH003", "Electronics", 8, 90, addr3, "italia", 40);
+            Console.WriteLine("International Shipment Created");
 
-            #endregion
+            Console.WriteLine();
+            Console.WriteLine("Total Shipments Created : " + Shipment.GetTotalShipmentsCreated());
+            Console.WriteLine();
 
-            #region  Shallow Copy vs Deep Copy
+            DeliveryUtilities.PrintSystemTitle("Object cpying");
+            Console.WriteLine();
 
-            // a) What is a Shallow Copy?
-            // It creates a new object but reference type members still refer to the same objects
+            Shipment original = shipment1;
+            Shipment assigned = original;
+            Console.WriteLine("Original Shipment  : " + original.TrackingCode);
+            Console.WriteLine("Assigned Shipment  : " + assigned.TrackingCode);
+            Console.WriteLine();
+            Console.WriteLine("Same Object : " + ReferenceEquals(original, assigned));
+            Console.WriteLine();
 
-            // b) What is a Deep Copy?
-            // It creates a new object and also creates new copies of its reference type members
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine();
 
-            // c) What happens to reference-type members when a Shallow Copy is created?
-            // They still point to the same objects as the original
+            Shipment shallowCopy = shipment1.ShallowCopy();
 
-            // d) What happens to reference-type members when a Deep Copy is created?
-            // New objects are created for the reference type members
+            Console.WriteLine("Original Shipment Address : " + shipment1.Destination.City);
+            Console.WriteLine("Copied Shipment Address   : " + shallowCopy.Destination.City);
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
 
-            // e) Give one situation where Deep Copy would be safer than Shallow Copy
-            // When we want to change the copied object without affecting the original
+            shallowCopy.Destination.City = "Giza";
 
-            #endregion
+            Console.WriteLine("Original Shipment Address : " + shipment1.Destination.City);
+            Console.WriteLine("Copied Shipment Address   : " + shallowCopy.Destination.City);
+            Console.WriteLine();
+            Console.WriteLine("Same DeliveryAddress Object : " + ReferenceEquals(shipment1.Destination, shallowCopy.Destination));
+            Console.WriteLine();
 
-            #region Static Members
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine();
 
-            // a) What is a static field, and how is it different from an instance field?
-            // A static field belongs to the class while an instance field belongs to each object
+            Shipment deepCopy = shipment2.DeepCopy();
 
-            // b) What is a static method? Can a static method directly access instance members?
-            // A static method belongs to the class and cannot directly access instance members
+            Console.WriteLine("Original Shipment Address: " + shipment2.Destination.City);
+            Console.WriteLine("Copied Shipment Address: " + deepCopy.Destination.City);
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
 
-            // c) What is a static constructor, and when is it executed?
-            // It is used to initialize static members and runs once before the class is used for the first time
+            deepCopy.Destination.City = "Giza";
 
-            // d) What is a static class? Can you create an object from a static class?
-            // A static class contains only static members and you cannot create an object from it
+            Console.WriteLine("Original Shipment Address: " + shipment2.Destination.City);
+            Console.WriteLine("Copied Shipment Address : " + deepCopy.Destination.City);
+            Console.WriteLine();
+            Console.WriteLine("Same DeliveryAddress Object : " + ReferenceEquals(shipment2.Destination, deepCopy.Destination));
+            Console.WriteLine();
 
-            #endregion
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine();
 
-            #region Q4&5
-            // a) What is an Extension Method?
-            // It is a method that allows us to add functionality to an existing type without changing its code
+            shipment1.Status = ShipmentStatus.OutForDelivery;
+            shipment2.Status = ShipmentStatus.Ready;
+            shipment3.Status = ShipmentStatus.Delivered;
 
-            // b) What keyword must be used in the first parameter of an extension method?
-            // The this keyword
+            Console.WriteLine(shipment1.GetSummary());
+            Console.WriteLine(shipment2.GetSummary());
+            Console.WriteLine(shipment3.GetSummary());
+            Console.WriteLine();
+            Console.WriteLine("SH001 Is Delivered: " + shipment1.IsDelivered());
+            Console.WriteLine("SH003 Is Delivered: " + shipment3.IsDelivered());
+            Console.WriteLine();
 
-            // c) Where must an extension method be declared?
-            // It must be declared inside a static class
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            Console.WriteLine();
 
-            // d) Can an extension method access private members of the class it extends?
-            // No it cannot access private members directly
+            shipment2.UpdateTrackingStatus(ShipmentStatus.OutForDelivery);
+            Console.WriteLine();
 
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            Console.WriteLine();
 
-            // Q5 Partial Classes and Partial Methods
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine(new string('*', 42));
+            Console.WriteLine();
+            Console.WriteLine("Total Shipments Created : " + Shipment.GetTotalShipmentsCreated());
+            Console.WriteLine();
 
-            // a) What is a Partial Class?
-            // It is a class that can be divided into multiple files
+            DeliveryUtilities.PrintSystemTitle("Partial method");
+            Console.WriteLine();
 
-            // b) Why would a developer split one class into multiple files?
-            // To organize the code and make it easier to manage
+            shipment2.UpdateTrackingStatus(ShipmentStatus.Delivered);
+            Console.WriteLine();
 
-            // c) What is a Partial Method?
-            // It is a method that is declared in one part of a partial class and can be implemented in another part
-
-            // d) What happens if a declared partial method has no implementation?
-            // If it has no implementation it is removed by the compiler
-            #endregion
-
-
-
+            DeliveryUtilities.PrintSystemTitle("Completed Assignmemt");
         }
     }
 }

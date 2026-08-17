@@ -95,5 +95,26 @@ namespace OOP_Assignment5
         }
 
         public abstract void PrintShipment();
+
+        public Shipment CopyShipment()
+        {
+            return ShallowCopy();
+        }
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
+
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)this.MemberwiseClone();
+            copy.Destination = new DeliveryAddress(
+                Destination.City,
+                Destination.Street,
+                Destination.BuildingNumber);
+            return copy;
+        }
+
     }
 }
